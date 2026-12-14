@@ -10,10 +10,6 @@ public class StockBrokerAgency implements Observer{
 
     @Override
     public void update(String message) {
-        System.out.println(name + "received notification: " + message);
-    }
-
-    public String getName() {
-        return name;
+        System.out.println(name + " received notification: " + message);
     }
 }

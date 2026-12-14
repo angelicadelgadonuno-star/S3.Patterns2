@@ -2,11 +2,11 @@ package patronObserver;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class StockAgent {
 
     private final List<Observer> observers = new ArrayList<>();
-    private double stockValue;
 
     public void addObserver(Observer observer) {
         observers.add(observer);
@@ -23,16 +23,11 @@ public class StockAgent {
     }
 
     public void stockMarketUp(double newValue){
-        this.stockValue = newValue;
-        notifyObservers("Stock Market went UP to " + newValue);
+        notifyObservers("Stock market went UP to " + String.format(Locale.US,"%.2f", newValue));
     }
 
     public void stockMarketDown(double newValue){
-        this.stockValue = newValue;
-        notifyObservers("Stock Market went DOWN to " + newValue);
+        notifyObservers("Stock market went DOWN to " + String.format(Locale.US,"%.2f", newValue));
     }
 
-    public double getStockValue(){
-        return this.stockValue;
-    }
 }
