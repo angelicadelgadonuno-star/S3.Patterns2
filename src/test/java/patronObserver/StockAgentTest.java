@@ -40,7 +40,8 @@ class StockAgentTest {
     void testRemoveObserver() {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream bAOutputStream = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(bAOutputStream));
+        PrintStream capture = new PrintStream(bAOutputStream);
+        System.setOut(capture);
 
         StockAgent stockAgent = new StockAgent();
         Observer alphaBrokers = new StockBrokerAgency("Alpha Brokers");
@@ -52,6 +53,7 @@ class StockAgentTest {
 
         stockAgent.stockMarketUp(150.75);
 
+        capture.flush();
         System.setOut(originalOut);
         String output = bAOutputStream.toString();
 
